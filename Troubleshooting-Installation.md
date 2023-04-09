@@ -1,12 +1,12 @@
 ## Unable to Run on GPU
 
-> Torch not compiled with CUDA enabled
+### Torch not compiled with CUDA enabled
 
 Fix at https://github.com/oobabooga/text-generation-webui/issues/791
 
 `python -m pip install https://download.pytorch.org/whl/cu117/torch-2.0.0%2Bcu117-cp310-cp310-win_amd64.whl --force-reinstall`
 
-> CUDA Setup failed despite GPU being available.
+### CUDA Setup failed despite GPU being available.
 
 Fix at https://github.com/oobabooga/text-generation-webui/issues/614
 
@@ -16,9 +16,9 @@ Fix at https://github.com/oobabooga/text-generation-webui/issues/614
 
 - In \bitsandbytes\cuda_setup\main.py search for this twice: `self.lib = ct.cdll.LoadLibrary(binary_path)` and replace with: `self.lib = ct.cdll.LoadLibrary(str(binary_path))`
 
-## Vicuna Installation
+## Vicuna Installation (GPTQ-for-LLaMa)
 
-> No module named 'llama_inference_offload'
+### No module named 'llama_inference_offload'
 
 ```
 conda activate textgen
